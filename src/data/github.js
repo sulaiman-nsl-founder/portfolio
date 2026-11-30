@@ -121,7 +121,7 @@ async function fetchPortfolio(repo) {
 function mergeLegacyProjects(projects) {
   const merged = new Map(LEGACY_PROJECTS.filter((project) => !HIDDEN_PROJECTS.has(project.slug)).map((project) => [project.slug, project]));
   projects.filter((project) => !HIDDEN_PROJECTS.has(project.slug)).forEach((project) => merged.set(project.slug, project));
-  return [...merged.values()].sort((a, b) => Number(b.featured) - Number(a.featured) || new Date(b.updatedAt) - new Date(a.updatedAt));
+  return [...merged.values()].sort((a, b) => new Date(a.createdAt || a.updatedAt) - new Date(b.createdAt || b.updatedAt));
 }
 
 function normalizeRepository(repo, readme, gallery) {
@@ -140,6 +140,7 @@ function normalizeRepository(repo, readme, gallery) {
     status: repo.archived ? 'Archived' : 'Active development',
     featured: topics.includes(FEATURED_TOPIC) || repo.name === 'wearos-gesture-controller',
     homeFeatured: hasHomeMarker(readme) || topics.includes(FEATURED_TOPIC) || repo.name === 'wearos-gesture-controller',
+    createdAt: repo.created_at,
     updatedAt: repo.updated_at,
     githubUrl: repo.html_url,
     primaryUrl: repo.html_url,
