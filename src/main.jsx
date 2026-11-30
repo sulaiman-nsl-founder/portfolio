@@ -170,7 +170,7 @@ function Home({ projects }) {
   ];
   const flagshipProjects = flagshipSlugs.map((slug) => projects.find((project) => project.slug === slug)).filter(Boolean);
   const flagshipSet = new Set(flagshipProjects.map((project) => project.slug));
-  const visible = [...flagshipProjects, ...projects.filter((project) => !flagshipSet.has(project.slug))].slice(0, 6);
+  const visible = [...flagshipProjects, ...projects.filter((project) => !flagshipSet.has(project.slug))];
   return <>
     <section className="hero page-section" id="top">
       <p className="eyebrow">Engineering practice</p>
