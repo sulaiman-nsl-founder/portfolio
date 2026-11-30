@@ -10,7 +10,7 @@ Hardware & Product Development Engineer portfolio.
 - Public GitHub repository discovery for `sulaiman-nsl-founder`
 - Separated GitHub discovery and project normalization data layer
 - `portfolio/hero.*` image preference with graceful fallback
-- Featured projects via the `portfolio-featured` GitHub topic
+- Featured projects on the homepage via the `portfolio-featured` GitHub topic or `<!-- portfolio: home -->` README marker
 - Only repositories containing a `portfolio/` folder are displayed
 - README-only projects are supported with `<!-- portfolio: true -->` and an embedded image
 - Optional LinkedIn project links via repository homepage metadata
@@ -26,7 +26,7 @@ npm run dev
 
 ## Portfolio-ready repository convention
 
-Add a `portfolio/hero.jpg` file and additional gallery images under `portfolio/`. Add the `portfolio-featured` topic when a project should be eligible for the homepage. Use the README to document the problem, requirements, architecture, hardware, firmware, debugging, testing, results, and lessons learned.
+Add a `portfolio/hero.jpg` file and additional gallery images under `portfolio/`. Projects with a `portfolio/` folder are listed on the all projects page. Add the `portfolio-featured` GitHub topic or `<!-- portfolio: home -->` to a README to also show the project on the homepage. Use the README to document the problem, requirements, architecture, hardware, firmware, debugging, testing, results, and lessons learned.
 
 If creating a folder in GitHub is inconvenient, add this marker to the README instead:
 
@@ -34,7 +34,7 @@ If creating a folder in GitHub is inconvenient, add this marker to the README in
 <!-- portfolio: true -->
 ```
 
-Then insert an image in the README using GitHub's image upload control. The first embedded README image becomes the project hero image.
+Then insert an image in the README using GitHub's image upload control. The first embedded README image becomes the project hero image. Add `<!-- portfolio: home -->` as well if the project should appear on the homepage; otherwise, it appears only on the all projects page.
 
 ## Next implementation checkpoints
 
