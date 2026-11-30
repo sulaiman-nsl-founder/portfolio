@@ -2,6 +2,11 @@ import { LEGACY_PROJECTS } from './legacyProjects';
 
 export const GITHUB_USERNAME = 'sulaiman-nsl-founder';
 export const FEATURED_TOPIC = 'portfolio-featured';
+const HIDDEN_PROJECTS = new Set([
+  '3d-printed-line-follower-robot',
+  'esp32-freertos-multitasking',
+  'esp32-s3-ai-iot-experiments',
+]);
 export const FALLBACK_IMAGE = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600"%3E%3Crect width="900" height="600" fill="%23171717"/%3E%3Cpath d="M80 460h740M220 460V180h460v280M300 180v-70h300v70M390 250h120v90H390z" fill="none" stroke="%23fff" stroke-width="4"/%3E%3Ctext x="80" y="530" fill="%23fff" font-family="Arial" font-size="24" letter-spacing="4"%3EENGINEERING PROJECT%3C/text%3E%3C/svg%3E';
 
 const knownProjectFallbacks = {
@@ -61,6 +66,10 @@ function hasPortfolioMarker(readme) {
   return /\\?<!--\s*portfolio:\s*true\s*-->|(?:^|\n)\\?portfolio:\s*true(?:\n|$)/i.test(readme);
 }
 
+function hasHomeMarker(readme) {
+  return /\\?<!--\s*portfolio:\s*home\s*-->|(?:^|\n)\\?portfolio:\s*home(?:\n|$)/i.test(readme);
+}
+
 function resolveReadmeImage(image, repo) {
   const githubBlob = image.match(/^https?:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\/([^/]+)\/(.+)$/i);
   if (githubBlob) {
@@ -110,8 +119,8 @@ async function fetchPortfolio(repo) {
 }
 
 function mergeLegacyProjects(projects) {
-  const merged = new Map(LEGACY_PROJECTS.map((project) => [project.slug, project]));
-  projects.forEach((project) => merged.set(project.slug, project));
+  const merged = new Map(LEGACY_PROJECTS.filter((project) => !HIDDEN_PROJECTS.has(project.slug)).map((project) => [project.slug, project]));
+  projects.filter((project) => !HIDDEN_PROJECTS.has(project.slug)).forEach((project) => merged.set(project.slug, project));
   return [...merged.values()].sort((a, b) => Number(b.featured) - Number(a.featured) || new Date(b.updatedAt) - new Date(a.updatedAt));
 }
 
@@ -130,6 +139,7 @@ function normalizeRepository(repo, readme, gallery) {
     year: repo.created_at ? new Date(repo.created_at).getFullYear() : undefined,
     status: repo.archived ? 'Archived' : 'Active development',
     featured: topics.includes(FEATURED_TOPIC) || repo.name === 'wearos-gesture-controller',
+    homeFeatured: hasHomeMarker(readme) || topics.includes(FEATURED_TOPIC) || repo.name === 'wearos-gesture-controller',
     updatedAt: repo.updated_at,
     githubUrl: repo.html_url,
     primaryUrl: repo.html_url,
@@ -152,7 +162,7 @@ export async function discoverProjects() {
     throw error;
   }
   if (!Array.isArray(repositories)) return [];
-  const publicRepos = repositories.filter((repo) => !repo.fork && !repo.archived && !['portfolio', 'smart-bird-bowl-with-camera'].includes(repo.name.toLowerCase()));
+  const publicRepos = repositories.filter((repo) => !repo.fork && !repo.archived && !HIDDEN_PROJECTS.has(repo.name.toLowerCase()) && !['portfolio', 'smart-bird-bowl-with-camera'].includes(repo.name.toLowerCase()));
   const projects = await Promise.all(publicRepos.map(async (repo) => {
     const [readme, portfolio] = await Promise.all([fetchReadme(repo), fetchPortfolio(repo)]);
     if (!portfolio.exists && !hasPortfolioMarker(readme)) return knownProjectFallbacks[repo.name] || null;
