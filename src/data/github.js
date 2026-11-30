@@ -97,8 +97,8 @@ async function githubJson(url) {
 
 async function fetchReadme(repo) {
   try {
-    const response = await githubJson(`https://api.github.com/repos/${GITHUB_USERNAME}/${repo.name}/readme`);
-    return response.content ? decodeBase64(response.content) : '';
+    const response = await fetch(`https://raw.githubusercontent.com/${GITHUB_USERNAME}/${repo.name}/${repo.default_branch}/README.md`);
+    return response.ok ? response.text() : '';
   } catch {
     return '';
   }
