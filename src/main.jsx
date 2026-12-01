@@ -3,6 +3,9 @@ import { createRoot } from 'react-dom/client';
 import './styles.css';
 import { discoverProjects, FALLBACK_IMAGE, readableTopic } from './data/github';
 
+// From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/polite-earwig-72
+// MIT License, Copyright (c) elijahgummer (Elijah W Gummer)
+
 const capabilities = [
   ['Hardware', 'KiCad PCB Design', 'Schematic Design', 'Component Selection', 'BOM Preparation', 'Power Management', 'Board Bring-up'],
   ['Embedded', 'ESP32 · ESP32-S3', 'STM32', 'Nordic nRF54L15', 'Embedded C/C++', 'Zephyr RTOS', 'Firmware Debugging'],
@@ -210,8 +213,12 @@ function ProjectDetail({ project }) {
   return <main className="project-detail"><div className="page-section"><a className="back-link" href="#/work">← Back to work</a><div className="detail-intro"><p className="eyebrow">Project / {project.topics[0] ? readableTopic(project.topics[0]) : 'Engineering'}</p><p className="detail-summary">{project.description}</p></div><div className="detail-hero">{project.hasImage ? <img src={project.heroImage} alt={`${project.title} hero`} onError={(event) => { event.currentTarget.src = FALLBACK_IMAGE; }} /> : <GithubPlaceholder />}<div className="detail-hero-overlay"><span className="project-number">Project / {project.topics[0] ? readableTopic(project.topics[0]) : 'Engineering'}</span><h1>{project.title}</h1></div></div><div className="detail-layout"><aside><p className="eyebrow">Project metadata</p><p className="metadata-line">{project.year || 'Undated'} · {project.status}</p><div className="topic-list">{project.topics.map((topic) => <span key={topic}>{readableTopic(topic)}</span>)}</div></aside><article><h2>Engineering notes</h2>{project.sections.length ? project.sections.map((section) => <section className="readme-section" key={section.heading}><h3>{section.heading}</h3><MarkdownContent text={section.body} /></section>) : <p>This project is ready for a detailed engineering README. Document the problem, requirements, design decisions, debugging process, testing and results in the repository to build out this case study.</p>}</article></div><div className="detail-footer-links"><a className="text-link" href={project.primaryUrl || project.githubUrl} target="_blank" rel="noreferrer">{project.primaryLabel || 'View on GitHub'} <span>↗</span></a>{project.linkedinUrl && <a className="text-link" href={project.linkedinUrl} target="_blank" rel="noreferrer">View on LinkedIn <span>↗</span></a>}</div></div></main>;
 }
 
+function WormholeLoader() {
+  return <div className="wormhole-loader" role="status" aria-label="Loading project details">{Array.from({ length: 10 }, (_, index) => <i key={index} />)}</div>;
+}
+
 function ProjectLoading() {
-  return <main className="project-detail"><div className="page-section project-loading"><p className="eyebrow">Project / Loading</p><h1>Loading project details.</h1><p>Connecting to the project repository...</p></div></main>;
+  return <main className="project-detail"><div className="page-section project-loading"><p className="eyebrow">Project / Loading</p><WormholeLoader /><h1>Loading project details.</h1><p>Connecting to the project repository...</p></div></main>;
 }
 
 function ProjectError() {

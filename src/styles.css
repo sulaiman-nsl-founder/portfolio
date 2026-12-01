@@ -47,10 +47,15 @@ h1 { max-width: 1000px; margin-bottom: 65px; font-size: clamp(3.4rem, 8vw, 8.5re
 .blueprint-caption, .blueprint-measure { position: absolute; color: #bdbdbd; font: .58rem 'Space Mono', monospace; letter-spacing: .03em; }
 .blueprint-caption { left: 18px; bottom: 15px; } .measure-one { top: 16px; right: 18px; } .measure-two { right: 18px; bottom: 15px; }
 @keyframes trace-flow { to { stroke-dashoffset: -180; } } @keyframes target-pulse { 0%, 100% { r: 6px; opacity: .55; } 50% { r: 10px; opacity: 1; } }
-.button { align-items: center; appearance: none; background-color: #fcfcfd; border: 0; border-radius: 4px; box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; box-sizing: border-box; color: #36395a; cursor: pointer; display: inline-flex; justify-content: center; gap: 12px; min-height: 48px; padding: 0 16px; position: relative; text-align: center; text-decoration: none; text-transform: uppercase; transition: box-shadow .15s, transform .15s; user-select: none; white-space: nowrap; font: 400 .72rem 'Space Mono', monospace; }
-.button:focus { box-shadow: #d6d6e7 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; }
-.button:hover { box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; transform: translateY(-2px); }
-.button:active { box-shadow: #d6d6e7 0 3px 7px inset; transform: translateY(2px); }
+/* From Uiverse.io by elijahgummer - https://uiverse.io/elijahgummer/polite-earwig-72
+MIT License, Copyright (c) elijahgummer (Elijah W Gummer) */
+.button { all: unset; width: 100px; height: 30px; padding: 10px 20px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; position: relative; z-index: 0; isolation: isolate; color: #f0f0f0; cursor: pointer; font: 400 .72rem 'Space Mono', monospace; letter-spacing: .02em; text-align: center; text-transform: uppercase; white-space: nowrap; user-select: none; }
+.button::before, .button::after { position: absolute; right: 0; bottom: 0; z-index: -1; content: ''; transition: all .4s; }
+.button::before { width: 100%; height: 100%; border-radius: 10px; background: #28282d; }
+.button::after { width: 35px; height: 35px; border-radius: 50px; background: #ffffff15; backdrop-filter: blur(5px); }
+.button:hover::before { width: 110%; height: 110%; transform: translate(5%, 20%); }
+.button:hover::after { width: 100%; height: 100%; border-radius: 10px; transform: translate(0, 0); }
+.button:active::after { transition: 0s; transform: translate(0, 5%); }
 .text-link { display: inline-flex; gap: 12px; align-items: center; font: 400 .72rem 'Space Mono', monospace; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
 .section-heading { display: block; margin-bottom: 50px; text-align: left; }
 .section-heading > span { display: block; margin-bottom: 20px; }
@@ -87,6 +92,10 @@ h1 { max-width: 1000px; margin-bottom: 65px; font-size: clamp(3.4rem, 8vw, 8.5re
 .project-detail { min-height: calc(100vh - 72px); color: #f4f4f4; background: #0d0d0d; }
 .project-detail .page-section { padding-top: 72px; }
 .project-loading { min-height: 65vh; display: flex; flex-direction: column; justify-content: center; }
+.wormhole-loader { position: relative; display: flex; align-items: center; justify-content: center; width: 120px; height: 100px; margin: 18px 0; }
+.wormhole-loader i { display: block; position: absolute; width: 50px; height: 50px; border-radius: 140px; opacity: 0; animation: wormhole-scale 3s linear infinite; }
+.wormhole-loader i:nth-child(1) { animation-delay: .3s; } .wormhole-loader i:nth-child(2) { animation-delay: .6s; } .wormhole-loader i:nth-child(3) { animation-delay: .9s; } .wormhole-loader i:nth-child(4) { animation-delay: 1.2s; } .wormhole-loader i:nth-child(5) { animation-delay: 1.5s; } .wormhole-loader i:nth-child(6) { animation-delay: 1.8s; } .wormhole-loader i:nth-child(7) { animation-delay: 2.1s; } .wormhole-loader i:nth-child(8) { animation-delay: 2.4s; } .wormhole-loader i:nth-child(9) { animation-delay: 2.7s; } .wormhole-loader i:nth-child(10) { animation-delay: 3s; }
+@keyframes wormhole-scale { 0% { transform: scale(2); opacity: 0; box-shadow: 0 0 50px rgba(255, 255, 255, .5); } 50% { transform: scale(1) translate(0, -5px); opacity: 1; box-shadow: 0 8px 20px rgba(255, 255, 255, .5); } 100% { transform: scale(.1) translate(0, 5px); opacity: 0; box-shadow: 0 10px 20px rgba(255, 255, 255, 0); } }
 .project-loading h1 { margin: 24px 0; font-size: clamp(3rem, 8vw, 7rem); }
 .project-loading > p:not(.eyebrow) { max-width: 520px; color: #a0a0a0; line-height: 1.6; }
 .project-detail .eyebrow, .project-detail .metadata-line { color: #8f8f8f; }
