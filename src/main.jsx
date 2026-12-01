@@ -32,7 +32,7 @@ function useHashRoute() {
 function Header({ dark = false }) {
   return <header className={`site-header${dark ? ' is-dark' : ''}`}>
     <nav className="nav" aria-label="Main navigation">
-      <a className="mark-link" href="#/" aria-label="sulaiman home"><svg className="nav-mark" viewBox="0 0 64 48" aria-hidden="true"><path d="M8 40V8l12 22L32 8v32M40 13c3-4 8-6 13-4 4 1 6 4 6 7 0 4-3 6-8 7l-5 1c-5 1-7 4-7 8 0 5 4 8 10 8 5 0 9-2 12-5" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
+      <a className="mark-link" href="#/" aria-label="sulaiman home"><img className="nav-mark" src={`${import.meta.env.BASE_URL}nsl-logo.png`} alt="NSL" /></a>
       <a className="nav-link" href="#/work">Projects</a>
       <a className="nav-link" href="#about">About</a>
       <a className="nav-link" href="#experience">Experience</a>
