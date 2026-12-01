@@ -47,8 +47,10 @@ h1 { max-width: 1000px; margin-bottom: 65px; font-size: clamp(3.4rem, 8vw, 8.5re
 .blueprint-caption, .blueprint-measure { position: absolute; color: #bdbdbd; font: .58rem 'Space Mono', monospace; letter-spacing: .03em; }
 .blueprint-caption { left: 18px; bottom: 15px; } .measure-one { top: 16px; right: 18px; } .measure-two { right: 18px; bottom: 15px; }
 @keyframes trace-flow { to { stroke-dashoffset: -180; } } @keyframes target-pulse { 0%, 100% { r: 6px; opacity: .55; } 50% { r: 10px; opacity: 1; } }
-.button { display: inline-flex; gap: 24px; align-items: center; padding: 15px 18px; font: 400 .72rem 'Space Mono', monospace; text-transform: uppercase; transition: transform .2s ease, background .2s ease; }
-.button:hover { transform: translateY(-2px); } .button-dark { color: #0d0d0d; background: var(--ink); }
+.button { align-items: center; appearance: none; background-color: #fcfcfd; border: 0; border-radius: 4px; box-shadow: rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; box-sizing: border-box; color: #36395a; cursor: pointer; display: inline-flex; justify-content: center; gap: 12px; min-height: 48px; padding: 0 16px; position: relative; text-align: center; text-decoration: none; text-transform: uppercase; transition: box-shadow .15s, transform .15s; user-select: none; white-space: nowrap; font: 400 .72rem 'Space Mono', monospace; }
+.button:focus { box-shadow: #d6d6e7 0 0 0 1.5px inset, rgba(45, 35, 66, .4) 0 2px 4px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; }
+.button:hover { box-shadow: rgba(45, 35, 66, .4) 0 4px 8px, rgba(45, 35, 66, .3) 0 7px 13px -3px, #d6d6e7 0 -3px 0 inset; transform: translateY(-2px); }
+.button:active { box-shadow: #d6d6e7 0 3px 7px inset; transform: translateY(2px); }
 .text-link { display: inline-flex; gap: 12px; align-items: center; font: 400 .72rem 'Space Mono', monospace; text-transform: uppercase; border-bottom: 1px solid var(--ink); padding-bottom: 5px; }
 .section-heading { display: block; margin-bottom: 50px; text-align: left; }
 .section-heading > span { display: block; margin-bottom: 20px; }
